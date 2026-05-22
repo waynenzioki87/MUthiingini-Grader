@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muthingiini Highschool Grader</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div id="notification" class="notification" style="display: none;"></div>
+        <h1>MUTHINGIINI HIGHSCHOOL GRADER</h1>
+        <p class="subtitle">Official Student Performance Portal</p>
+        
+        <div class="student-info">
+            <input type="text" id="studentName" placeholder="Student Name">
+            <input type="text" id="studentClass" placeholder="Class (e.g. Form 1)">
+            <input type="text" id="academicYear" placeholder="Academic Year (e.g. 2024)">
+        </div>
+        
+        <div class="input-section">
+            <input type="text" id="subjectName" placeholder="Subject Name (e.g. Maths)">
+            <select id="subjectCategory">
+                <option value="Core">Core</option>
+                <option value="Elective">Elective</option>
+                <option value="Optional">Optional</option>
+            </select>
+            <input type="number" id="subjectWeight" placeholder="Weight (1-5)" min="1" max="5" value="1">
+            <input type="number" id="subjectScore" placeholder="Score (0-100)" min="0" max="100">
+            <textarea id="subjectRemarks" placeholder="Remarks/Comments" rows="1"></textarea>
+            <button onclick="addSubject()" class="add-btn">Add Subject</button>
+        </div>
+
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Category</th>
+                    <th>Weight</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                    <th>Feedback</th>
+                    <th>Remarks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Rows will appear here -->
+            </tbody>
+        </table>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search subjects..." onkeyup="filterSubjects()">
+            <input type="file" id="csvFile" accept=".csv" onchange="importCSV()">
+            <button onclick="exportToCSV()" class="export-btn">Export to CSV</button>
+            <button onclick="exportToPDF()" class="export-btn">Export to PDF</button>
+            <button onclick="toggleDarkMode()" class="mode-btn">Toggle Dark Mode</button>
+        </div>
+
+        <div class="footer-stats">
+            <button onclick="calculateStats()" class="calc-btn">Calculate Statistics</button>
+            <div id="statsDisplay" class="stats-display"></div>
+            
+            <div class="chart-container">
+                <h3>Subject Performance Chart</h3>
+                <canvas id="gradeChart" width="400" height="300"></canvas>
+            </div>
+            
+            <div id="finalResult" class="result-display"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
